@@ -1,0 +1,374 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #FAF8FC;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #F3EFF7;
+  --color-surface-muted: #EAE3F1;
+  --color-surface-dark: #1F1129;
+  --color-surface-dark-elevated: #2B1838;
+  --color-surface-dark-deep: #140A1C;
+
+  --color-plum-primary: #4A235A;
+  --color-plum-hover: #381845;
+  --color-plum-pressed: #2B1236;
+  --color-plum-accent: #6B4C7A;
+  --color-plum-muted: #8E779B;
+  --color-plum-tint: #EFE9F5;
+  --color-plum-tint-strong: #DFD3EA;
+
+  --color-gold: #C5A059;
+  --color-gold-hover: #D6B472;
+  --color-gold-deep: #7D5E26;
+  --color-gold-text-dark: #E2C992;
+  --color-gold-tint: #F6F0E3;
+
+  --color-ink-heading: #1E1126;
+  --color-ink-body: #3A2B42;
+  --color-ink-secondary: #5B4B64;
+  --color-ink-muted: #6E5F77;
+  --color-ink-subtle: #8F8098;
+  --color-ink-on-dark: #F8F4F0;
+  --color-ink-on-dark-muted: #CFC3D6;
+  --color-ink-on-dark-subtle: #A897B3;
+
+  --color-success: #2F5D50;
+  --color-success-bg: #ECF3F0;
+  --color-warning: #8C5E14;
+  --color-warning-bg: #F9F2E4;
+  --color-error: #7F2B3F;
+  --color-error-bg: #F7ECEF;
+
+  --font-sans: 'Vazirmatn FD', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Amiri', 'Vazirmatn FD', Georgia, serif;
+  --font-monogram: 'Cormorant Garamond', Georgia, serif;
+}
+
+:root {
+  --color-canvas: #FAF8FC;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #F3EFF7;
+  --color-surface-muted: #EAE3F1;
+  --color-surface-dark: #1F1129;
+  --color-surface-dark-elevated: #2B1838;
+  --color-surface-dark-deep: #140A1C;
+
+  --color-brand-primary: #4A235A;
+  --color-brand-hover: #381845;
+  --color-brand-pressed: #2B1236;
+  --color-brand-accent: #6B4C7A;
+  --color-brand-muted: #8E779B;
+  --color-brand-tint: #EFE9F5;
+  --color-brand-tint-strong: #DFD3EA;
+
+  --color-gold: #C5A059;
+  --color-gold-hover: #D6B472;
+  --color-gold-deep: #7D5E26;
+  --color-gold-text-dark: #E2C992;
+  --color-gold-tint: #F6F0E3;
+
+  --color-ink-heading: #1E1126;
+  --color-ink-body: #3A2B42;
+  --color-ink-secondary: #5B4B64;
+  --color-ink-muted: #6E5F77;
+  --color-ink-subtle: #8F8098;
+  --color-ink-on-dark: #F8F4F0;
+  --color-ink-on-dark-muted: #CFC3D6;
+  --color-ink-on-dark-subtle: #A897B3;
+
+  --color-border-hairline: rgba(58, 43, 66, 0.08);
+  --color-border-subtle: rgba(58, 43, 66, 0.14);
+  --color-border-strong: rgba(74, 35, 90, 0.28);
+  --color-border-gold: rgba(197, 160, 89, 0.42);
+  --color-border-dark: rgba(248, 244, 240, 0.12);
+
+  --gradient-plum-hero: linear-gradient(135deg, #140A1C 0%, #1F1129 48%, #341A42 100%);
+  --gradient-plum-velvet: radial-gradient(ellipse at 25% 20%, rgba(107, 76, 122, 0.34) 0%, rgba(31, 17, 41, 0) 62%),
+    linear-gradient(180deg, #1F1129 0%, #180C21 100%);
+  --gradient-satin-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.09) 0%, transparent 42%, rgba(197, 160, 89, 0.11) 100%);
+  --gradient-hero-scrim-desktop: linear-gradient(270deg, rgba(250, 248, 252, 0.96) 0%, rgba(250, 248, 252, 0.88) 42%, rgba(250, 248, 252, 0.20) 68%, rgba(250, 248, 252, 0) 100%);
+  --gradient-gold-rule: linear-gradient(90deg, transparent 0%, rgba(197, 160, 89, 0.6) 50%, transparent 100%);
+
+  --shadow-soft: 0 12px 32px -12px rgba(30, 17, 38, 0.12), 0 2px 8px rgba(30, 17, 38, 0.04);
+  --shadow-luxury: 0 24px 56px -18px rgba(24, 12, 33, 0.2), 0 6px 18px rgba(30, 17, 38, 0.07);
+  --shadow-gold-glow: 0 10px 30px -10px rgba(197, 160, 89, 0.38);
+
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  direction: rtl;
+  font-family: var(--font-sans);
+  color: var(--color-ink-body);
+  background-color: var(--color-canvas);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  font-size: clamp(0.90625rem, 0.88rem + 0.10vw, 0.96875rem);
+  line-height: 1.88;
+  letter-spacing: 0;
+  font-feature-settings: "ss01" 1;
+  background-color: var(--color-canvas);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Strictly zero letter-spacing on all Persian script */
+.font-editorial {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+  line-height: 1.44;
+  font-weight: 700;
+}
+
+.num-tabular {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "ss01" 1;
+  letter-spacing: 0;
+}
+
+/* Strictly Latin Brand Monogram (MATINA) */
+.brand-monogram {
+  font-family: var(--font-monogram);
+  direction: ltr;
+  unicode-bidi: isolate;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.divider-gold {
+  height: 1px;
+  border: 0;
+  background: var(--gradient-gold-rule);
+}
+
+.satin-overlay {
+  background-image: var(--gradient-satin-sheen);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle luxury button sheen sweep */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(120%);
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+  transition: transform 0.7s var(--ease-luxury);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(-120%);
+}
+
+/* Focus visible accessible ring */
+:focus-visible {
+  outline: 2px solid var(--color-brand-accent);
+  outline-offset: 2px;
+}
+
+/* Prevent iOS zoom on mobile form inputs */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+@media (min-width: 768px) {
+  input,
+  select,
+  textarea {
+    font-size: 0.92rem;
+  }
+}
+
+/* Range input styling for price filter */
+input[type='range'].plum-range {
+  accent-color: #4A235A;
+}
+
+/* 3D orbital hairline rings for BrandMedallion3D */
+@keyframes matina-orbit-x {
+  from {
+    transform: rotateX(66deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(66deg) rotateZ(360deg);
+  }
+}
+
+@keyframes matina-orbit-y {
+  from {
+    transform: rotateY(62deg) rotateZ(360deg);
+  }
+  to {
+    transform: rotateY(62deg) rotateZ(0deg);
+  }
+}
+
+@keyframes matina-marquee {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+
+@keyframes matina-float {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes matina-glow-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes matina-shimmer {
+  0% {
+    transform: translateX(120%);
+  }
+  100% {
+    transform: translateX(-120%);
+  }
+}
+
+.matina-orbit-x {
+  animation: matina-orbit-x 18s linear infinite;
+}
+
+.matina-orbit-y {
+  animation: matina-orbit-y 13s linear infinite;
+}
+
+@keyframes matina-slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.matina-slow-spin {
+  animation: matina-slow-spin 64s linear infinite;
+}
+
+.matina-slow-spin-reverse {
+  animation: matina-slow-spin 88s linear infinite reverse;
+}
+
+.matina-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: matina-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.matina-marquee-wrap:hover .matina-marquee-track {
+  animation-play-state: paused;
+}
+
+.matina-float {
+  animation: matina-float 5.2s ease-in-out infinite;
+}
+
+.matina-glow-pulse {
+  animation: matina-glow-pulse 4.5s ease-in-out infinite;
+}
+
+.matina-badge-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.matina-badge-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.42) 50%, transparent 75%);
+  animation: matina-shimmer 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Adaptive low-tier motion & GPU-blur fallback */
+html[data-motion-tier='low'] {
+  scroll-behavior: auto;
+}
+
+html[data-motion-tier='low'] *,
+html[data-motion-tier='low'] *::before,
+html[data-motion-tier='low'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+html[data-motion-tier='low'] .btn-sheen::after {
+  display: none;
+}
+
+html[data-motion-tier='low'] [class*='backdrop-blur'] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-motion-tier='low'] header {
+  background-color: rgba(250, 248, 252, 0.98) !important;
+}
+
+html[data-motion-tier='low'] nav[class*='fixed bottom-0'] {
+  background-color: #ffffff !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
