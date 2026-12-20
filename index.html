@@ -1,0 +1,52 @@
+﻿<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1F1129" />
+    <title>متینا حجاب | فروشگاه تخصصی عبا، چادر، مانتو و ست سوزن‌دوزی</title>
+
+    <!-- Preconnect font origins -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Anti-FOUC adaptive motion tier detection before first paint -->
+    <script>
+      (function () {
+        try {
+          var d = document.documentElement;
+          var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var p = localStorage.getItem('matina:v1:motion_pref');
+          if (rm || p === 'reduced') { d.dataset.motionTier = 'low'; return; }
+          if (p === 'full') { d.dataset.motionTier = 'high'; return; }
+          var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+          var slow = c && (c.saveData || /^(slow-2g|2g)$/.test(c.effectiveType || ''));
+          var hc = navigator.hardwareConcurrency, dm = navigator.deviceMemory;
+          if (slow || (hc && hc <= 2) || (dm && dm <= 2)) { d.dataset.motionTier = 'low'; return; }
+          if (matchMedia('(pointer: coarse)').matches && ((hc && hc <= 4) || (dm && dm <= 4))) {
+            d.dataset.motionTier = 'mid'; return;
+          }
+          d.dataset.motionTier = 'high';
+        } catch (e) {
+          document.documentElement.dataset.motionTier = 'mid';
+        }
+      })();
+    </script>
+
+    <!-- Primary Persian UI/Body font with guaranteed Farsi Digits (FD) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/misc/Farsi-Digits/Vazirmatn-FD-font-face.css"
+    />
+    <!-- Google Fonts fallback for Vazirmatn + Editorial Persian Naskh Serif (Amiri) + Subtle Latin Monogram (Cormorant Garamond) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Vazirmatn:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
